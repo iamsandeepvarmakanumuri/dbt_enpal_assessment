@@ -4,11 +4,11 @@
 2. Fork this Github project to you Github account. Clone the forked repo to your device.
 3. Open your Command Prompt or Terminal, navigate to that folder, and run the command `docker compose up`.
 4. Now you have launched a local Postgres database with the following credentials:
- ```
-    Host: localhost
-    User: admin
-    Password: admin
-    Port: 5432 
+```
+Host: localhost
+User: admin
+Password: admin
+Port: 5432
 ```
 5. Connect to the db via a preferred tool (e.g. DataGrip, Dbeaver etc)
 6. Install dbt-core and dbt-postgres using pip (if you don’t have) on your preferred environment.
@@ -113,3 +113,32 @@ The final report `rep_sales_funnel_monthly` allows stakeholders to answer questi
     dbt docs serve
     ```
 
+### 6. Schemas and Tables
+
+The project is organized into three main schemas, each serving a specific purpose in the data transformation pipeline.
+
+#### 1. Staging Schema (`staging_pipedrive_analytics`)
+Contains cleaned and standardized views of the raw data.
+*   `stg_activity`: Cleaned activity data.
+*   `stg_activity_types`: Mapping of activity types.
+*   `stg_deal_changes`: History of deal changes.
+*   `stg_fields`: Metadata for deal fields.
+*   `stg_lost_reasons`: Reasons for lost deals.
+*   `stg_stages`: Standardized deal stages.
+*   `stg_users`: User/Sales Rep information.
+
+#### 2. Intermediate Schema (`intermediate_pipedrive_analytics`)
+Contains tables with business logic and aggregations, ready for final reporting.
+*   `int_deal_creation`: Deals at the creation stage.
+*   `int_deal_stage_changes`: Incremental history of deal stage movements.
+*   `int_sales_call_1`: Details of the first sales call.
+*   `int_sales_call_2`: Details of the second sales call.
+
+#### 3. Reporting Schema (`reporting_pipedrive_analytics`)
+Contains the final tables used for dashboards and analysis.
+*   `rep_sales_funnel_monthly`: The main monthly sales funnel report containing KPIs and conversion metrics.
+
+
+**Note**: The data in the current project is modelled only to address the Sales Funnel Report requirements as asked in the Take Home Assessment Task. However, the architecture and practices used here can be extended to cover additional reporting needs in the future.
+
+In case of any questions or clarifications, feel free to reach out! Thank you for reading through the documentation. :)
